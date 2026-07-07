@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ p.title }} — Hamza Faisal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <style>
+    /* ── Page shell ── */
+    body { background: var(--bg); }
+
+    .pd-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 7rem 2rem 6rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ── Back link ── */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      opacity: 0.75;
+      transition: opacity 0.2s, gap 0.2s;
+      margin-bottom: 2.5rem;
+    }
+    .back-link:hover { opacity: 1; gap: 0.75rem; }
+
+    /* ── Hero ── */
+    .pd-hero {
+      margin-bottom: 4rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.05s forwards;
+    }
+
+    .pd-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--cyan);
+      letter-spacing: 0.25em;
+      opacity: 0.6;
+      margin-bottom: 1rem;
+    }
+
+    .pd-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      background: linear-gradient(135deg, var(--text) 0%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+    }
+
+    .pd-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .pd-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      border: 1px solid rgba(0,212,255,0.25);
+      background: rgba(0,212,255,0.07);
+      padding: 0.28rem 0.65rem;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+
+    .pd-hero-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .pd-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.65rem 1.5rem;
+      border-radius: 5px;
+      text-decoration: none;
+      border: 1px solid;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pd-btn-primary {
+      background: var(--cyan);
+      color: #000;
+      border-color: var(--cyan);
+    }
+    .pd-btn-primary:hover {
+      background: transparent;
+      color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0,212,255,0.25);
+    }
+    .pd-btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: rgba(255,255,255,0.18);
+    }
+    .pd-btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* ── Divider ── */
+    .pd-divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      margin: 3.5rem 0;
+      opacity: 0.2;
+    }
+
+    /* ── Section block ── */
+    .pd-section {
+      margin-bottom: 3.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s forwards;
+    }
+    .pd-section:nth-child(1) { animation-delay: 0.15s; }
+    .pd-section:nth-child(2) { animation-delay: 0.22s; }
+    .pd-section:nth-child(3) { animation-delay: 0.29s; }
+    .pd-section:nth-child(4) { animation-delay: 0.36s; }
+    .pd-section:nth-child(5) { animation-delay: 0.43s; }
+
+    .pd-section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--cyan);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .pd-section-label::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .pd-section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Overview ── */
+    .pd-overview {
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: #9090b8;
+    }
+
+    /* ── Two-column grid ── */
+    .pd-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 700px) { .pd-cols { grid-template-columns: 1fr; } }
+
+    /* ── Requirements list ── */
+    .pd-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .pd-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #9090b8;
+      padding: 0.9rem 1rem;
+      background: rgba(0,212,255,0.03);
+      border: 1px solid rgba(0,212,255,0.08);
+      border-radius: 6px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .pd-list li:hover {
+      border-color: rgba(0,212,255,0.2);
+      background: rgba(0,212,255,0.06);
+    }
+
+    .pd-list-icon {
+      color: var(--cyan);
+      font-size: 1rem;
+      margin-top: 0.08rem;
+      flex-shrink: 0;
+    }
+
+    /* ── Features grid ── */
+    .pd-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .pd-feat {
+      background: rgba(0,212,255,0.04);
+      border: 1px solid rgba(0,212,255,0.1);
+      border-radius: 8px;
+      padding: 1.1rem 1.1rem;
+      font-size: 0.87rem;
+      color: #9090b8;
+      line-height: 1.55;
+      transition: border-color 0.25s, transform 0.25s, background 0.25s;
+    }
+    .pd-feat:hover {
+      border-color: rgba(0,212,255,0.28);
+      background: rgba(0,212,255,0.08);
+      transform: translateY(-2px);
+    }
+
+    /* ── Challenge / Outcome cards ── */
+    .pd-callout {
+      border-radius: 10px;
+      padding: 1.6rem 1.8rem;
+      font-size: 0.93rem;
+      line-height: 1.8;
+      color: #9090b8;
+    }
+    .pd-callout-challenge {
+      background: rgba(155, 93, 229, 0.06);
+      border: 1px solid rgba(155, 93, 229, 0.18);
+    }
+    .pd-callout-outcome {
+      background: rgba(0, 255, 136, 0.05);
+      border: 1px solid rgba(0, 255, 136, 0.18);
+    }
+    .pd-callout-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.8rem;
+    }
+    .pd-callout-challenge .pd-callout-title { color: var(--purple, #9b5de5); }
+    .pd-callout-outcome  .pd-callout-title  { color: var(--green); }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Light mode overrides ── */
+    [data-theme="light"] .pd-overview,
+    [data-theme="light"] .pd-list li,
+    [data-theme="light"] .pd-feat,
+    [data-theme="light"] .pd-callout { color: #3a3a5a; }
+    [data-theme="light"] .pd-list li,
+    [data-theme="light"] .pd-feat {
+      background: rgba(0,100,200,0.04);
+      border-color: rgba(0,100,200,0.1);
+    }
+
+    /* ── corner decorations on hero ── */
+    .pd-hero-box {
+      position: relative;
+      padding: 2.2rem 2rem 2rem;
+      background: rgba(6,6,12,0.6);
+      border: 1px solid rgba(0,212,255,0.1);
+      border-radius: 10px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow: hidden;
+    }
+    .pd-hero-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    }
+    [data-theme="light"] .pd-hero-box {
+      background: rgba(255,255,255,0.7);
+      border-color: rgba(0,100,200,0.12);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Neural net background canvas (same as main site) -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- Nav -->
+<nav>
+  <a href="/" class="nav-logo">HF.ai</a>
+  <ul class="nav-links" id="nav-menu">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#skills">Skills</a></li>
+    <li><a href="/#projects">Projects</a></li>
+    <li><a href="/#blog">Blog</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <button class="theme-toggle" id="theme-toggle" title="Toggle theme">◑</button>
+    <button class="nav-burger" id="nav-burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── PAGE CONTENT ─────────────────────────────────────────────────────── -->
+<div class="pd-wrap">
+
+  <a href="/#projects" class="back-link">← Back to Projects</a>
+
+  <!-- ── HERO BOX ── -->
+  <div class="pd-hero">
+    <div class="pd-hero-box">
+      <div class="pd-num">// PROJECT {{ p.num }}</div>
+      <h1 class="pd-title">{{ p.title }}</h1>
+
+      <div class="pd-tags">
+        {% for tag in tags %}
+          <span class="pd-tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+
+      <div class="pd-hero-links">
+        {% if p.link and p.link != '#' %}
+        <a href="{{ p.link }}" class="pd-btn pd-btn-primary" target="_blank" rel="noopener">
+          ↗ Live Demo
+        </a>
+        {% endif %}
+        {% if p.github_url and p.github_url != '#' %}
+        <a href="{{ p.github_url }}" class="pd-btn pd-btn-outline" target="_blank" rel="noopener">
+          ⌥ View on GitHub
+        </a>
+        {% endif %}
+        <a href="/#contact" class="pd-btn pd-btn-outline">
+          ✉ Discuss This Project
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── OVERVIEW ── -->
+  {% if p.overview %}
+  <div class="pd-section">
+    <div class="pd-section-label">Overview</div>
+    <h2 class="pd-section-title">What Is It?</h2>
+    <p class="pd-overview">{{ p.overview }}</p>
+  </div>
+  <div class="pd-divider"></div>
+  {% endif %}
+
+  <!-- ── REQUIREMENTS & FEATURES ── -->
+  <div class="pd-cols">
+
+    {% if reqs %}
+    <div class="pd-section">
+      <div class="pd-section-label">Requirements</div>
+      <h2 class="pd-section-title">What It Had to Do</h2>
+      <ul class="pd-list">
+        {% for req in reqs %}
+        <li>
+          <span class="pd-list-icon">▸</span>
+          <span>{{ req }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if feats %}
+    <div class="pd-section">
+      <div class="pd-section-label">Features</div>
+      <h2 class="pd-section-title">What It Delivers</h2>
+      <div class="pd-features">
+        {% for feat in feats %}
+        <div class="pd-feat">{{ feat }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+
+  <div class="pd-divider"></div>
+
+  <!-- ── CHALLENGE & OUTCOME ── -->
+  {% if p.challenge or p.outcome %}
+  <div class="pd-section">
+    <div class="pd-section-label">Deep Dive</div>
+    <h2 class="pd-section-title">Challenge & Outcome</h2>
+
+    <div class="pd-cols">
+      {% if p.challenge %}
+      <div class="pd-callout pd-callout-challenge">
+        <div class="pd-callout-title">⚡ THE HARD PART</div>
+        {{ p.challenge }}
+      </div>
+      {% endif %}
+      {% if p.outcome %}
+      <div class="pd-callout pd-callout-outcome">
+        <div class="pd-callout-title">✅ THE RESULT</div>
+        {{ p.outcome }}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="pd-divider"></div>
+
+  <!-- ── CTA ── -->
+  <div class="pd-section" style="text-align:center; padding: 1.5rem 0 0;">
+    <p style="font-family:'Space Mono',monospace; font-size:0.75rem; color:var(--muted); margin-bottom:1.5rem; letter-spacing:0.08em;">
+      // INTERESTED IN SOMETHING SIMILAR?
+    </p>
+    <a href="/#contact" class="pd-btn pd-btn-primary" style="font-size:0.8rem; padding: 0.8rem 2rem;">
+      Let's Build Together →
+    </a>
+  </div>
+
+</div><!-- /pd-wrap -->
+
+<!-- Footer -->
+<footer>
+  <span class="footer-logo">HF.ai</span>
+  <span class="footer-copy">© 2024 Hamza Faisal · Built with FastAPI & Intelligence</span>
+</footer>
+
+<button class="back-to-top" id="back-to-top" title="Back to top">↑</button>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

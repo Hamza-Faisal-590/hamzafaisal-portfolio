@@ -1,0 +1,18 @@
+{% macro sidebar(active) %}
+<aside class="admin-sidebar">
+  <a href="/admin" class="admin-brand">HF:// Admin<small>Portfolio Dashboard</small></a>
+  <ul class="admin-nav">
+    <li><a href="/admin"            {% if active=='dash'       %}class="active"{% endif %}>⊞ Dashboard</a></li>
+    <li><a href="/admin/contacts"   {% if active=='contacts'   %}class="active"{% endif %}>✉ Messages</a></li>
+    <li><a href="/admin/projects"   {% if active=='projects'   %}class="active"{% endif %}>◈ Projects</a></li>
+    <li><a href="/admin/blog"       {% if active=='blog'       %}class="active"{% endif %}>✎ Blog Posts</a></li>
+    <li><a href="/admin/skills"     {% if active=='skills'     %}class="active"{% endif %}>⚡ Skills</a></li>
+    <li><a href="/admin/newsletter" {% if active=='newsletter' %}class="active"{% endif %}>📨 Newsletter</a></li>
+    <li><a href="/admin/settings"   {% if active=='settings'   %}class="active"{% endif %}>⚙ Settings</a></li>
+    <li style="margin-top:auto;padding-top:2rem;">
+      <a href="/" target="_blank">↗ View Site</a>
+    </li>
+    <li><a href="/admin/logout">⏻ Logout</a></li>
+  </ul>
+</aside>
+{% endmacro %}

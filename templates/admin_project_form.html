@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/favicon.png">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>{% if project %}Edit{% else %}New{% endif %} Project — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="admin-body">
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <a href="/admin" class="admin-brand">HF:// Admin<small>Portfolio Dashboard</small></a>
+    <ul class="admin-nav">
+      <li><a href="/admin">⊞ Dashboard</a></li>
+      <li><a href="/admin/contacts">✉ Messages</a></li>
+      <li><a href="/admin/projects" class="active">◈ Projects</a></li>
+      <li><a href="/admin/blog">✎ Blog Posts</a></li>
+      <li><a href="/admin/skills">⚡ Skills</a></li>
+      <li><a href="/admin/newsletter">📨 Newsletter</a></li>
+      <li><a href="/admin/settings">⚙ Settings</a></li>
+      <li style="margin-top:auto;padding-top:2rem;"><a href="/" target="_blank">↗ View Site</a></li>
+      <li><a href="/admin/logout">⏻ Logout</a></li>
+    </ul>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-header">
+      <div class="admin-page-title">{% if project %}Edit Project{% else %}New Project{% endif %}</div>
+      <a href="/admin/projects" class="btn-sm btn-edit">← Back</a>
+    </div>
+    <div class="admin-card" style="max-width:700px;">
+      <form method="POST" action="/admin/projects/{% if project %}{{ project.id }}/edit{% else %}new{% endif %}">
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-label">Project Number</label>
+            <input type="text" name="num" class="admin-input" placeholder="// 01" value="{{ project.num if project else '' }}" required>
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Title</label>
+            <input type="text" name="title" class="admin-input" placeholder="Project Name" value="{{ project.title if project else '' }}" required>
+          </div>
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-label">Description</label>
+          <textarea name="description" class="admin-textarea" placeholder="Describe the project..." required>{{ project.description if project else '' }}</textarea>
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-label">Tags <span style="color:var(--muted);font-weight:400;">(comma-separated)</span></label>
+          <input type="text" name="tags" class="admin-input" placeholder="Python,FastAPI,React" value="{{ project.tags if project else '' }}" required>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-label">Live Demo URL</label>
+            <input type="text" name="link" class="admin-input" placeholder="https://..." value="{{ project.link if project else '#' }}">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">GitHub URL</label>
+            <input type="text" name="github_url" class="admin-input" placeholder="https://github.com/..." value="{{ project.github_url if project else '#' }}">
+          </div>
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-label">Cover Image URL <span style="color:var(--muted);font-weight:400;">(optional)</span></label>
+          <input type="text" name="image_url" class="admin-input" placeholder="https://..." value="{{ project.image_url if project else '' }}">
+        </div>
+        <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+          <button type="submit" class="btn-sm btn-new" style="padding:0.6rem 1.5rem;font-size:0.8rem;">
+            {% if project %}Save Changes{% else %}Create Project{% endif %}
+          </button>
+          <a href="/admin/projects" class="btn-sm btn-edit" style="padding:0.6rem 1.5rem;font-size:0.8rem;">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+</body>
+</html>

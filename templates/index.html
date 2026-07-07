@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/favicon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ s.get('hero_name', 'Hamza Faisal') }} — AI Developer</title>
+<meta name="description" content="AI Developer specializing in LLMs, RAG systems, and intelligent automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ── NEURAL NET BACKGROUND ─────────────────────────────────────────── -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<!-- ── NAV ─────────────────────────────────────────────────────────────── -->
+<nav>
+  <a href="/" class="nav-logo">HF://</a>
+  <ul class="nav-links" id="nav-menu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+    {% if s.get('resume_url') %}
+    <li><a href="{{ s.get('resume_url') }}" target="_blank" class="nav-resume-btn">Resume ↗</a></li>
+    {% endif %}
+  </ul>
+  <div style="display:flex;align-items:center;gap:0.8rem;">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark mode">◐</button>
+    <button class="nav-burger" id="nav-burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-badge">
+    <span class="hero-badge-dot"></span>
+    {{ s.get('availability', 'Available for Work') }}
+  </div>
+  <h1 class="hero-name">
+    {% set parts = s.get('hero_name','Hamza Faisal').split(' ') %}
+    {{ parts[0] }}<br><span class="accent">{{ parts[1] if parts|length > 1 else '' }}</span>
+  </h1>
+  <p class="hero-tagline" id="typed-text">{{ s.get('hero_tagline','Building intelligent systems') }}<span class="typing-cursor"></span></p>
+  <p class="hero-desc">I design and build AI-powered applications — from LLM integrations and agentic systems to intelligent automation that solves real-world problems.</p>
+  <div class="hero-ctas">
+    <a href="#projects" class="btn btn-primary">View Projects</a>
+    <a href="#contact"  class="btn btn-outline">Let's Talk</a>
+    {% if s.get('resume_url') %}
+    <a href="{{ s.get('resume_url') }}" target="_blank" class="btn btn-outline" style="border-color:rgba(0,255,136,0.4);color:var(--green);">↓ Resume</a>
+    {% endif %}
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── ABOUT ───────────────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Crafting the <span style="color:var(--cyan)">Future</span> of AI</h2>
+    <div class="about-grid reveal">
+      <div style="display:flex;justify-content:center;">
+        <div class="about-avatar">
+          <div class="avatar-frame" style="padding:0;overflow:hidden;">
+            <img src="/static/images/profile.jpg"
+                 style="width:100%;height:100%;object-fit:cover;border-radius:11px;">
+            <div class="corner tl"></div><div class="corner tr"></div>
+            <div class="corner bl"></div><div class="corner br"></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>{{ s.get('about_text','') }}</p>
+        <p>{{ s.get('about_text2','') }}</p>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-num">{{ s.get('stat_projects','15+') }}</div>
+            <div class="stat-label">AI Projects</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">{{ s.get('stat_years','3+') }}</div>
+            <div class="stat-label">Years Exp.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">{{ s.get('stat_clients','8+') }}</div>
+            <div class="stat-label">Clients Served</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ──────────────────────────────────────────────────────────── -->
+<section id="skills">
+  <div class="section-wrap">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">Technical <span style="color:var(--cyan)">Skills</span></h2>
+    <div class="skills-grid">
+      {% for cat_name, cat_data in skill_cats.items() %}
+      <div class="skill-category reveal">
+        <div class="skill-cat-icon">{{ cat_data.icon }}</div>
+        <div class="skill-cat-title">{{ cat_name }}</div>
+        {% for skill in cat_data.skills %}
+        <div class="skill-item">
+          <div class="skill-item-header">
+            <span>{{ skill.name }}</span>
+            <span class="skill-pct">{{ skill.percent }}%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill" data-pct="{{ skill.percent }}"></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ────────────────────────────────────────────────────────── -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-label">Work</div>
+    <h2 class="section-title">Featured <span style="color:var(--cyan)">Projects</span></h2>
+    <div class="projects-grid">
+      {% for p in projects %}
+      <div class="project-card reveal">
+        {% if p.image_url %}
+        <div class="project-img" style="background-image:url('{{ p.image_url }}');"></div>
+        {% endif %}
+        <div class="project-num">{{ p.num }}</div>
+        <div class="project-title">{{ p.title }}</div>
+        <div class="project-desc">{{ p.description }}</div>
+        <div class="project-tags">
+          {% for tag in p.tags.split(',') %}
+          <span class="tag">{{ tag.strip() }}</span>
+          {% endfor %}
+        </div>
+        <div class="project-links">
+          <a href="/project/{{ p.id }}" class="project-link">View Project →</a>
+          {% if p.github_url and p.github_url != '#' %}
+          <a href="{{ p.github_url }}" class="project-link project-link-gh" target="_blank">GitHub ↗</a>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── BLOG ────────────────────────────────────────────────────────────── -->
+<section id="blog">
+  <div class="section-wrap">
+    <div class="section-label">Thoughts</div>
+    <h2 class="section-title">Latest <span style="color:var(--green)">Articles</span></h2>
+    <div class="blog-grid">
+      {% for post in blogs %}
+      <a href="/blog/{{ post.slug }}" class="blog-card reveal">
+        <div class="blog-meta">
+          <span class="blog-tag">{{ post.category }}</span>
+          <span>{{ post.created_at.strftime('%b %Y') }} · {{ post.read_time }}</span>
+        </div>
+        <div class="blog-title">{{ post.title }}</div>
+        <div class="blog-excerpt">{{ post.excerpt }}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;">
+          <span class="blog-read-more">Read more →</span>
+          {% if post.views %}
+          <span style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--muted);">{{ post.views }} 👁</span>
+          {% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% if blogs %}
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="/blog" class="btn btn-outline">All Articles →</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ──────────────────────────────────────────────────────── -->
+<section id="newsletter" style="padding:0;">
+  <div class="section-wrap" style="padding-top:0;padding-bottom:5rem;">
+    <div class="newsletter-box reveal">
+      <div class="newsletter-icon">📡</div>
+      <h3 class="newsletter-title">Stay in the Loop</h3>
+      <p class="newsletter-desc">Get notified when I publish new articles on AI, LLMs, and intelligent systems.</p>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="text"  name="name"  class="newsletter-input" placeholder="Your name (optional)">
+        <input type="email" name="email" class="newsletter-input" placeholder="your@email.com" required>
+        <button type="submit" class="newsletter-btn">Subscribe →</button>
+      </form>
+      <div id="newsletter-msg" style="display:none;margin-top:1rem;font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--green);"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ─────────────────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Let's <span style="color:var(--cyan)">Connect</span></h2>
+    <div class="contact-wrap">
+      <p class="contact-desc">Have an AI project in mind? Want to collaborate or hire? I'm always open to discussing new opportunities and ideas.</p>
+      <div class="contact-links">
+        <a href="https://mail.google.com/mail/?view=cm&to={{ s.get('email','hamzafaisal@gmail.com') }}&su=Hello%20Hamza%20-%20Portfolio%20Inquiry&body=Hi%20Hamza%2C%0A%0AI%20visited%20your%20portfolio%20and%20would%20like%20to%20get%20in%20touch.%0A%0A" class="contact-link" target="_blank" rel="noopener">📧 {{ s.get('email','hamzafaisal@gmail.com') }}</a>
+        <a href="{{ s.get('linkedin','#') }}" class="contact-link" target="_blank">🔗 LinkedIn</a>
+        <a href="{{ s.get('github','#') }}"   class="contact-link" target="_blank">💻 GitHub</a>
+        <a href="{{ s.get('twitter','#') }}"  class="contact-link" target="_blank">🐦 Twitter / X</a>
+      </div>
+      <form class="contact-form reveal" id="contact-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">// Name</label>
+            <input type="text" name="name" class="form-input" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">// Email</label>
+            <input type="email" name="email" class="form-input" placeholder="your@email.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">// Subject</label>
+          <input type="text" name="subject" class="form-input" placeholder="Project idea, collaboration..." required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">// Message</label>
+          <textarea name="message" class="form-textarea" placeholder="Tell me about your project..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit" id="send-btn">SEND MESSAGE</button>
+        <button type="button" class="btn-submit" id="gmail-btn" style="margin-top:0.75rem; background:transparent; color:var(--cyan); border-color:var(--cyan);">
+          ✉ Open in Gmail Instead
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-logo">HF://</div>
+  <div class="footer-copy">© 2025 {{ s.get('hero_name','Hamza Faisal') }}. Built with ❤️ and AI.</div>
+  <div class="footer-copy">{{ s.get('location', 'Lahore, Pakistan') }}</div>
+</footer>
+
+<!-- ── BACK TO TOP ─────────────────────────────────────────────────────── -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

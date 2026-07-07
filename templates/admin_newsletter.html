@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/favicon.png">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Newsletter — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="admin-body">
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <a href="/admin" class="admin-brand">HF:// Admin<small>Portfolio Dashboard</small></a>
+    <ul class="admin-nav">
+      <li><a href="/admin">⊞ Dashboard</a></li>
+      <li><a href="/admin/contacts">✉ Messages</a></li>
+      <li><a href="/admin/projects">◈ Projects</a></li>
+      <li><a href="/admin/blog">✎ Blog Posts</a></li>
+      <li><a href="/admin/skills">⚡ Skills</a></li>
+      <li><a href="/admin/newsletter" class="active">📨 Newsletter</a></li>
+      <li><a href="/admin/settings">⚙ Settings</a></li>
+      <li style="margin-top:auto;padding-top:2rem;"><a href="/" target="_blank">↗ View Site</a></li>
+      <li><a href="/admin/logout">⏻ Logout</a></li>
+    </ul>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-header">
+      <div class="admin-page-title">📨 Newsletter Subscribers</div>
+      <div style="font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--muted);">
+        Total: <span style="color:var(--cyan);">{{ subs|length }}</span>
+      </div>
+    </div>
+
+    <!-- Export hint -->
+    <div class="admin-card" style="margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div style="font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--cyan);margin-bottom:0.3rem;">// Subscriber List</div>
+        <div style="font-size:0.82rem;color:var(--muted);">People who subscribed via the newsletter widget on your portfolio.</div>
+      </div>
+      <button onclick="exportCSV()" class="btn-sm btn-new">↓ Export CSV</button>
+    </div>
+
+    <div class="admin-card">
+      <table class="admin-table">
+        <thead>
+          <tr><th>#</th><th>Email</th><th>Name</th><th>Subscribed</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for sub in subs %}
+          <tr>
+            <td style="color:var(--muted);font-family:'Space Mono',monospace;font-size:0.72rem;">{{ loop.index }}</td>
+            <td><a href="mailto:{{ sub.email }}" style="color:var(--cyan);text-decoration:none;">{{ sub.email }}</a></td>
+            <td style="color:var(--muted);">{{ sub.name or '—' }}</td>
+            <td style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--muted);">{{ sub.created_at.strftime('%b %d, %Y') }}</td>
+            <td>
+              <form method="POST" action="/admin/newsletter/{{ sub.id }}/delete" onsubmit="return confirm('Remove subscriber?')">
+                <button type="submit" class="btn-sm btn-delete">Remove</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" style="color:var(--muted);text-align:center;padding:3rem;">No subscribers yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<script>
+function exportCSV() {
+  const rows = [['#','Email','Name','Subscribed']];
+  document.querySelectorAll('.admin-table tbody tr').forEach((tr, i) => {
+    const cells = tr.querySelectorAll('td');
+    if (cells.length >= 4) {
+      rows.push([i+1, cells[1].textContent.trim(), cells[2].textContent.trim(), cells[3].textContent.trim()]);
+    }
+  });
+  const csv = rows.map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv,' + encodeURIComponent(csv);
+  a.download = 'subscribers.csv';
+  a.click();
+}
+</script>
+</body>
+</html>

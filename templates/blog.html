@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/favicon.png">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Blog — {{ s.get('hero_name','Hamza Faisal') }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- Neural net background -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="reading-progress" id="reading-progress"></div>
+
+<nav>
+  <a href="/" class="nav-logo">HF://</a>
+  <ul class="nav-links" id="nav-menu">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#skills">Skills</a></li>
+    <li><a href="/#projects">Projects</a></li>
+    <li><a href="/blog" style="color:var(--cyan)">Blog</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:0.8rem;">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">◑</button>
+    <button class="nav-burger" id="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="section-wrap" style="padding-top:9rem;">
+  <div class="section-label">All Articles</div>
+  <h1 class="section-title">The <span style="color:var(--green)">Blog</span></h1>
+  <p style="color:var(--muted);margin:1rem 0 2.5rem;font-size:0.95rem;">Thoughts on AI, machine learning, and building intelligent systems.</p>
+
+  <!-- Search + Filter Bar -->
+  <form method="GET" action="/blog" class="blog-search-bar">
+    <div class="blog-search-input-wrap">
+      <span class="blog-search-icon">⌕</span>
+      <input type="text" name="search" class="blog-search-input" placeholder="Search articles..." value="{{ search }}">
+    </div>
+    <div class="blog-cat-filters">
+      <a href="/blog" class="blog-cat-btn {% if not active_cat %}active{% endif %}">All</a>
+      {% for cat in categories %}
+      <a href="/blog?category={{ cat }}" class="blog-cat-btn {% if active_cat == cat %}active{% endif %}">{{ cat }}</a>
+      {% endfor %}
+    </div>
+    <button type="submit" class="btn-sm btn-new" style="padding:0.5rem 1.1rem;font-size:0.75rem;">Search</button>
+  </form>
+
+  {% if search or active_cat %}
+  <div style="margin-bottom:1.5rem;font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--muted);">
+    Found <span style="color:var(--cyan);">{{ posts|length }}</span> article{% if posts|length != 1 %}s{% endif %}
+    {% if search %} for "<span style="color:var(--text);">{{ search }}</span>"{% endif %}
+    {% if active_cat %} in <span style="color:var(--cyan);">{{ active_cat }}</span>{% endif %}
+    · <a href="/blog" style="color:var(--muted);text-decoration:underline;">Clear</a>
+  </div>
+  {% endif %}
+
+  <div class="blog-grid">
+    {% for post in posts %}
+    <a href="/blog/{{ post.slug }}" class="blog-card">
+      <div class="blog-meta">
+        <span class="blog-tag">{{ post.category }}</span>
+        <span>{{ post.created_at.strftime('%b %d, %Y') }} · {{ post.read_time }}</span>
+      </div>
+      <div class="blog-title">{{ post.title }}</div>
+      <div class="blog-excerpt">{{ post.excerpt }}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;">
+        <span class="blog-read-more">Read more →</span>
+        {% if post.views %}
+        <span style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--muted);">{{ post.views }} 👁</span>
+        {% endif %}
+      </div>
+    </a>
+    {% else %}
+    <p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:3rem 0;">No posts found. <a href="/blog" style="color:var(--cyan);">Clear filters</a></p>
+    {% endfor %}
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">HF://</div>
+  <div class="footer-copy">© 2025 {{ s.get('hero_name','Hamza Faisal') }}</div>
+  <div class="footer-copy">{{ s.get('location','Lahore, Pakistan') }}</div>
+</footer>
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+<script src="/static/js/main.js"></script>
+</body>
+</html>

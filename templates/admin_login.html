@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/favicon.png">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Admin Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="admin-body">
+<div class="login-wrap">
+  <div class="login-box">
+    <div class="login-title">HF:// Admin</div>
+    <div class="login-sub">Enter credentials to access the dashboard</div>
+
+    {% if error %}
+    <div class="login-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/admin/login">
+      <div class="admin-form-group">
+        <label class="admin-label">// Username</label>
+        <input type="text" name="username" class="admin-input" placeholder="admin" required autofocus>
+      </div>
+      <div class="admin-form-group">
+        <label class="admin-label">// Password</label>
+        <input type="password" name="password" class="admin-input" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-add" style="width:100%;margin-top:0.5rem;text-align:center;display:block;padding:0.9rem;">
+        LOGIN →
+      </button>
+    </form>
+
+    <p style="margin-top:1.5rem;font-size:0.72rem;color:var(--muted);font-family:'Space Mono',monospace;text-align:center;">
+      Default: admin user / ****
+    </p>
+  </div>
+</div>
+</body>
+</html>

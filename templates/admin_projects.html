@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/favicon.png">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Projects — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="admin-body">
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <a href="/admin" class="admin-brand">HF:// Admin<small>Portfolio Dashboard</small></a>
+    <ul class="admin-nav">
+      <li><a href="/admin">⊞ Dashboard</a></li>
+      <li><a href="/admin/contacts">✉ Messages</a></li>
+      <li><a href="/admin/projects" class="active">◈ Projects</a></li>
+      <li><a href="/admin/blog">✎ Blog Posts</a></li>
+      <li><a href="/admin/skills">⚡ Skills</a></li>
+      <li><a href="/admin/newsletter">📨 Newsletter</a></li>
+      <li><a href="/admin/settings">⚙ Settings</a></li>
+      <li style="margin-top:auto;padding-top:2rem;"><a href="/" target="_blank">↗ View Site</a></li>
+      <li><a href="/admin/logout">⏻ Logout</a></li>
+    </ul>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-header">
+      <div class="admin-page-title">◈ Projects</div>
+      <a href="/admin/projects/new" class="btn-sm btn-new">+ New Project</a>
+    </div>
+    <div class="admin-card">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Num</th><th>Title</th><th>Tags</th><th>Featured</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for p in projects %}
+          <tr>
+            <td style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--cyan);">{{ p.num }}</td>
+            <td style="font-weight:500;">{{ p.title }}</td>
+            <td style="max-width:200px;">
+              <div style="display:flex;flex-wrap:wrap;gap:3px;">
+                {% for tag in p.tags.split(',')[:3] %}
+                <span style="font-size:0.62rem;padding:2px 7px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.15);border-radius:3px;color:var(--muted);">{{ tag.strip() }}</span>
+                {% endfor %}
+              </div>
+            </td>
+            <td>
+              {% if p.is_featured %}
+              <span class="badge badge-new">Featured</span>
+              {% else %}
+              <span class="badge badge-read">Hidden</span>
+              {% endif %}
+            </td>
+            <td>
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                <a href="/admin/projects/{{ p.id }}/edit" class="btn-sm btn-edit">Edit</a>
+                <form method="POST" action="/admin/projects/{{ p.id }}/toggle-featured" style="display:inline;">
+                  <button type="submit" class="btn-sm" style="background:rgba(0,255,136,0.08);border-color:rgba(0,255,136,0.2);color:var(--green);">
+                    {% if p.is_featured %}Hide{% else %}Feature{% endif %}
+                  </button>
+                </form>
+                <form method="POST" action="/admin/projects/{{ p.id }}/delete" onsubmit="return confirm('Delete this project?')" style="display:inline;">
+                  <button type="submit" class="btn-sm btn-delete">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" style="color:var(--muted);text-align:center;padding:2rem;">No projects yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

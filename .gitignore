@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+env/
+.venv/
+
+# Keep portfolio.db in repo (read-only seed data on Vercel)
+# Uncomment the line below ONLY if you don't want DB in repo:
+# portfolio.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

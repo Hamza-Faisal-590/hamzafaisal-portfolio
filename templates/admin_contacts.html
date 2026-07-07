@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/favicon.png">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Messages — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="admin-body">
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <a href="/admin" class="admin-brand">HF:// Admin<small>Portfolio Dashboard</small></a>
+    <ul class="admin-nav">
+      <li><a href="/admin">⊞ Dashboard</a></li>
+      <li><a href="/admin/contacts" class="active">✉ Messages</a></li>
+      <li><a href="/admin/projects">◈ Projects</a></li>
+      <li><a href="/admin/blog">✎ Blog Posts</a></li>
+      <li><a href="/admin/settings">⚙ Settings</a></li>
+      <li><a href="/" target="_blank">↗ View Site</a></li>
+      <li><a href="/admin/logout">⏻ Logout</a></li>
+    </ul>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-header">
+      <div class="admin-page-title">Messages</div>
+    </div>
+    <div class="admin-card">
+      <table class="admin-table">
+        <thead><tr><th>Status</th><th>Name</th><th>Email</th><th>Subject</th><th>Date</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for c in contacts %}
+          <tr>
+            <td>{% if not c.is_read %}<span class="badge badge-new">NEW</span>{% else %}<span class="badge badge-read">Read</span>{% endif %}</td>
+            <td><strong style="color:var(--text)">{{ c.name }}</strong></td>
+            <td style="font-size:0.78rem;color:var(--muted)">{{ c.email }}</td>
+            <td>{{ c.subject }}</td>
+            <td style="font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--muted)">{{ c.created_at.strftime('%b %d, %Y') }}</td>
+            <td style="display:flex;gap:0.5rem;align-items:center;">
+              {% if not c.is_read %}
+              <form method="POST" action="/admin/contacts/{{ c.id }}/read" style="margin:0">
+                <button type="submit" class="btn-sm btn-success">Mark Read</button>
+              </form>
+              {% endif %}
+              <form method="POST" action="/admin/contacts/{{ c.id }}/delete" style="margin:0" onsubmit="return confirm('Delete this message?')">
+                <button type="submit" class="btn-sm btn-delete">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% if not c.is_read %}
+          <tr style="background:rgba(0,212,255,0.02);">
+            <td colspan="6" style="padding:0.5rem 1rem 1rem;font-size:0.85rem;color:#9090b0;">
+              <strong style="color:var(--muted);font-family:'Space Mono',monospace;font-size:0.68rem;display:block;margin-bottom:0.3rem;">// Message</strong>
+              {{ c.message }}
+            </td>
+          </tr>
+          {% endif %}
+          {% else %}
+          <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:2rem">No messages yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/favicon.png">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="admin-body">
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <a href="/admin" class="admin-brand">HF:// Admin<small>Portfolio Dashboard</small></a>
+    <ul class="admin-nav">
+      <li><a href="/admin" class="active">⊞ Dashboard</a></li>
+      <li><a href="/admin/contacts">✉ Messages <span style="margin-left:auto;background:rgba(0,212,255,0.15);color:var(--cyan);font-size:0.65rem;padding:1px 6px;border-radius:3px;">{{ contacts_unread }}</span></a></li>
+      <li><a href="/admin/projects">◈ Projects</a></li>
+      <li><a href="/admin/blog">✎ Blog Posts</a></li>
+      <li><a href="/admin/skills">⚡ Skills</a></li>
+      <li><a href="/admin/newsletter">📨 Newsletter</a></li>
+      <li><a href="/admin/settings">⚙ Settings</a></li>
+      <li style="margin-top:auto;padding-top:2rem;"><a href="/" target="_blank">↗ View Site</a></li>
+      <li><a href="/admin/logout">⏻ Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-header">
+      <div class="admin-page-title">Dashboard</div>
+      <a href="/admin/logout" class="logout-btn">Logout</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="num">{{ contacts_total }}</div>
+        <div class="lbl">Total Messages</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" style="color:var(--green)">{{ contacts_unread }}</div>
+        <div class="lbl">Unread</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">{{ projects_count }}</div>
+        <div class="lbl">Projects</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">{{ posts_count }}</div>
+        <div class="lbl">Blog Posts</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" style="color:var(--purple)">{{ subscribers_count }}</div>
+        <div class="lbl">Subscribers</div>
+      </div>
+    </div>
+
+    <!-- Recent Messages -->
+    <div class="admin-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;">
+        <h2 style="font-family:'Orbitron',monospace;font-size:0.9rem;font-weight:700;color:var(--cyan);">Recent Messages</h2>
+        <a href="/admin/contacts" class="btn-sm btn-edit">View All</a>
+      </div>
+      <table class="admin-table">
+        <thead>
+          <tr><th>Name</th><th>Subject</th><th>Date</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {% for c in recent_contacts %}
+          <tr>
+            <td>{{ c.name }}</td>
+            <td>{{ c.subject[:50] }}{% if c.subject|length > 50 %}...{% endif %}</td>
+            <td style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--muted)">{{ c.created_at.strftime('%b %d, %Y') }}</td>
+            <td>
+              {% if not c.is_read %}<span class="badge badge-new">NEW</span>
+              {% else %}<span class="badge badge-read">Read</span>{% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" style="color:var(--muted);text-align:center;padding:2rem">No messages yet</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Quick Links -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;">
+      <a href="/admin/projects/new" style="text-decoration:none;">
+        <div class="admin-card" style="text-align:center;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(0,212,255,0.3)'" onmouseout="this.style.borderColor=''">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">◈</div>
+          <div style="font-family:'Orbitron',monospace;font-size:0.75rem;color:var(--cyan)">Add Project</div>
+        </div>
+      </a>
+      <a href="/admin/blog/new" style="text-decoration:none;">
+        <div class="admin-card" style="text-align:center;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(0,255,136,0.3)'" onmouseout="this.style.borderColor=''">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">✎</div>
+          <div style="font-family:'Orbitron',monospace;font-size:0.75rem;color:var(--green)">Write Post</div>
+        </div>
+      </a>
+      <a href="/admin/skills" style="text-decoration:none;">
+        <div class="admin-card" style="text-align:center;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(0,212,255,0.3)'" onmouseout="this.style.borderColor=''">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">⚡</div>
+          <div style="font-family:'Orbitron',monospace;font-size:0.75rem;color:var(--cyan)">Skills</div>
+        </div>
+      </a>
+      <a href="/admin/newsletter" style="text-decoration:none;">
+        <div class="admin-card" style="text-align:center;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(155,93,229,0.3)'" onmouseout="this.style.borderColor=''">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">📨</div>
+          <div style="font-family:'Orbitron',monospace;font-size:0.75rem;color:var(--purple)">Newsletter</div>
+        </div>
+      </a>
+      <a href="/admin/settings" style="text-decoration:none;">
+        <div class="admin-card" style="text-align:center;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(155,93,229,0.3)'" onmouseout="this.style.borderColor=''">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">⚙</div>
+          <div style="font-family:'Orbitron',monospace;font-size:0.75rem;color:var(--purple)">Settings</div>
+        </div>
+      </a>
+    </div>
+  </main>
+</div>
+</body>
+</html>
